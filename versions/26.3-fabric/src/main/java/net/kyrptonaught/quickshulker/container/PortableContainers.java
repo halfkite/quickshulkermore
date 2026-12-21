@@ -17,6 +17,11 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.*;
 public final class PortableContainers {
     public record Layout(int storageSlots,int menuSlots,MenuType<?> type){}
+    public static Layout largeBundleLayout(String rule) {
+        if ("9x3".equals(rule)) return new Layout(27, 27, MenuType.GENERIC_9x3);
+        if ("9x6".equals(rule)) return new Layout(54, 54, MenuType.GENERIC_9x6);
+        return null;
+    }
     private static DetailedContainerPolicyPacket remote;
     private static boolean detailed;
     public static ContainerKind kind(ItemStack stack){

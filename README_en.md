@@ -4,7 +4,13 @@
 
 QuickShulkerMore is an unofficial extension of [QuickShulker](https://github.com/MoRanpcy/quickshulker), adding Carpet AMS Addition large-container compatibility, quick workstations, and quick containers. The project follows the upstream MIT license.
 
-The current mod version is **1.0.2**. The primary development target is Minecraft `26.3` / Fabric, and supported versions range from Minecraft `1.21` to `26.3` on Fabric.
+**1.1.0** supports Fabric on 1.21 through 1.21.11 and 26.1 through 26.4.1, plus NeoForge on 26.3, 26.4 and 26.4.1. Each loader has one shared JAR for 26.4 and 26.4.1. Install only the JAR for your loader.
+
+### AMS large bundles
+
+With Carpet and Carpet AMS Addition installed on the Fabric server, run `/carpet largeBundle 9x3` or `/carpet largeBundle 9x6`, then reopen the bundle for 27 or 54 slots. Large bundles reject bundles and shulker boxes.
+
+Switching to 27 slots preserves hidden rows. Switch back to 54 slots to retrieve those items. Setting the rule to `false` shows the regular bundle contents. The two modes store items separately and do not migrate them automatically. AMS integration tests cover Fabric. NeoForge builds work independently.
 
 ## Original features
 

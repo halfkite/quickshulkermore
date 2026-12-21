@@ -119,6 +119,22 @@ public final class ContainerRegressionTest {
         check(PortableContainers.layout(new ItemStack(Items.CRAFTER)).storageSlots() == 9, "Crafter has nine slots");
         check(!PortableContainers.supports(new ItemStack(Items.STONE)), "Noncontainers are rejected");
         var playerInventory = new net.minecraft.entity.player.PlayerInventory(null,new net.minecraft.entity.EntityEquipment());
+        check(PortableContainers.largeBundleLayout("false") == null && PortableContainers.largeBundleLayout(null) == null
+            && PortableContainers.largeBundleLayout("unknown") == null, "Disabled or unknown rules retain vanilla storage");
+        ItemStack bag = new ItemStack(Items.BUNDLE);
+        var vanillaContents = bag.get(DataComponentTypes.BUNDLE_CONTENTS);
+        bag.set(DataComponentTypes.CONTAINER, ContainerComponent.fromStacks(saved));
+        var small = new net.kyrptonaught.quickshulker.container.PortableStorageHandler(2, playerInventory, bag,
+            PortableContainers.largeBundleLayout("9x3"));
+        check(small.slots.size() == 27 + 36 && small.getSlot(0).canInsert(new ItemStack(Items.STONE))
+            && !small.getSlot(0).canInsert(new ItemStack(Items.BUNDLE))
+            && !small.getSlot(0).canInsert(new ItemStack(Items.SHULKER_BOX)), "AMS 3 rows and nesting rules");
+        small.getSlot(26).setStack(new ItemStack(Items.STONE, 21));
+        var large = new net.kyrptonaught.quickshulker.container.PortableStorageHandler(3, playerInventory, bag,
+            PortableContainers.largeBundleLayout("9x6"));
+        check(large.slots.size() == 54 + 36 && large.getSlot(53).getStack().getCount() == 13
+            && large.getSlot(26).getStack().getCount() == 21 && bag.get(DataComponentTypes.BUNDLE_CONTENTS) == vanillaContents,
+            "AMS resizing preserves hidden rows and vanilla contents");
         ItemStack pot = new ItemStack(Items.DECORATED_POT);
         var potMenu = new net.kyrptonaught.quickshulker.container.CompactStorageMenu(1,playerInventory,new ItemStackInventory(pot,1),1);
         check(potMenu.slots.size()==37 && potMenu.storageSlots()==1,"Pot has one real storage slot, no hopper padding");

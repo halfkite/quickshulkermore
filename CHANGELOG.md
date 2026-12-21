@@ -1,5 +1,21 @@
 # 更新日志 / Changelog
 
+## 1.1.0 — 2026-12-21
+
+### 中文
+
+- 快捷打开收纳袋时读取服务端 Carpet AMS Addition 的 `largeBundle` 规则。`9x3` 显示 27 格，`9x6` 显示 54 格。切换后重新打开即可。
+- 缩到 27 格后保留隐藏物品，切回 54 格可再次取出。普通收纳袋与大收纳袋的内容分开保存。大收纳袋禁止放入其他收纳袋和潜影盒。
+- Fabric 覆盖 1.21 至 1.21.11、26.1 至 26.4.1。NeoForge 提供 26.3 和 26.4–26.4.1 两个包。两个加载器各自的 26.4–26.4.1 包均可在这两个游戏版本使用。
+- 请只安装对应加载器的一个包。AMS 为可选依赖。真实 AMS 联测覆盖 Fabric 26.4 和 26.4.1，NeoForge 测试覆盖独立运行和容器逻辑。
+
+### English
+
+- Quick-open follows the server's Carpet AMS Addition `largeBundle` rule. Reopen the bundle after switching between 27 slots (`9x3`) and 54 slots (`9x6`).
+- Returning to 54 slots restores access to the hidden rows. Regular and large bundles keep separate contents. Large bundles reject bundles and shulker boxes.
+- Fabric covers 1.21 through 1.21.11 and 26.1 through 26.4.1. NeoForge covers 26.3 and 26.4–26.4.1. Each loader has one shared 26.4–26.4.1 JAR.
+- Install only the file for your loader and game version. AMS is optional. Integration tests with AMS covered Fabric 26.4 and 26.4.1. NeoForge tests covered standalone operation and container behavior.
+
 ## 1.0.2 — 2026-10-25
 
 ### 中文

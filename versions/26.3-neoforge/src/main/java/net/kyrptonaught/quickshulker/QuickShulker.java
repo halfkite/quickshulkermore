@@ -169,8 +169,15 @@ public class QuickShulker {
             if(getConfig().quickBundle)
                 new QuickOpenableRegistry.Builder()
                         .setItem(BundleItem.class)
-                        .setOpenAction((playerEntity, stack) -> playerEntity.openMenu(new SimpleMenuProvider((i, playerInventory, player) ->
-                                new BundleItemMenu(i, playerInventory, new BundleContainer(stack, 64)), stack.getComponents().has(DataComponents.CUSTOM_NAME) ? stack.getHoverName() : Component.translatable("item.minecraft.bundle"))))
+                        .setOpenAction((playerEntity, stack) -> {
+                            if (!(playerEntity instanceof net.minecraft.server.level.ServerPlayer server)) return;
+                            var layout = net.kyrptonaught.quickshulker.container.PortableContainers.largeBundleLayout(
+                                net.kyrptonaught.quickshulker.compat.ams.AMSCompat.largeBundleRule());
+                            server.openMenu(new SimpleMenuProvider((id, inventory, player) ->
+                                layout == null ? new BundleItemMenu(id, inventory, new BundleContainer(stack, 64))
+                                    : new net.kyrptonaught.quickshulker.container.PortableStorageHandler(id, inventory, stack, layout),
+                                stack.getHoverName()));
+                        })
                         .register();
 
             if(getConfig().quickAnvil)

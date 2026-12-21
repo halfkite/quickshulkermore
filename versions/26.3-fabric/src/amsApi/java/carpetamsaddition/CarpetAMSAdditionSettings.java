@@ -7,6 +7,7 @@ package carpetamsaddition;
  * Fields intentionally are NOT final: callers must read actual AMS runtime values.
  */
 public class CarpetAMSAdditionSettings {
+    public static String largeBundle;
     public static boolean largeShulkerBox;
     public static boolean largeEnderChest;
 }

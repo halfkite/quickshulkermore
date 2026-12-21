@@ -16,6 +16,7 @@ import uuid
 import zipfile
 
 from package_fabric_build import ArtifactError, validate_fabric_jar
+from package_neoforge import validate_neo
 
 API = "https://api.modrinth.com/v2"
 USER_AGENT = "halfkite/quickshulkermore (GitHub release publisher)"
@@ -53,13 +54,19 @@ def release_plan(directory, project_id, changelog):
         data = path.read_bytes()
         if hashlib.sha256(data).hexdigest() != entry["sha256"]:
             raise ArtifactError(f"Release checksum mismatch: {name}")
-        validate_fabric_jar(path)
-        if entry["loader"] != "fabric" or not entry.get("minecraft_versions"):
-            raise ArtifactError(f"Invalid target metadata: {name}")
-        with zipfile.ZipFile(path) as archive:
-            metadata = json.loads(archive.read("fabric.mod.json"))
-        if metadata.get("version") != f"{manifest['version']}-{entry['minecraft_version']}":
-            raise ArtifactError(f"JAR version does not match release: {name}")
+        if not entry.get("minecraft_versions"):
+            raise ArtifactError(f"Missing game versions: {name}")
+        if entry["loader"] == "neoforge":
+            validate_neo(path, manifest["version"], entry["minecraft_versions"])
+            metadata = {}
+        elif entry["loader"] == "fabric":
+            validate_fabric_jar(path)
+            with zipfile.ZipFile(path) as archive:
+                metadata = json.loads(archive.read("fabric.mod.json"))
+            if metadata.get("version") != f"{manifest['version']}-{entry['minecraft_version']}":
+                raise ArtifactError(f"JAR version does not match release: {name}")
+        else:
+            raise ArtifactError(f"Invalid loader: {name}")
         dependencies = []
         for dependency in metadata.get("depends", {}):
             if dependency in RUNTIME_DEPENDENCIES:
@@ -77,7 +84,7 @@ def release_plan(directory, project_id, changelog):
             "changelog": changelog,
             "dependencies": dependencies,
             "game_versions": entry["minecraft_versions"],
-            "loaders": ["fabric"],
+            "loaders": [entry["loader"]],
             "version_type": "release",
             "featured": False,
             "file_parts": ["file"],

@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "id": "quickshulker",
+  "version": "${version}",
+  "name": "QuickShulkerMore",
+  "description": "QuickShulkerMore: portable containers, workstations and optional AMS compatibility. Replaces QuickShulker; do not install both.",
+  "authors": [
+    "kyrptonaught",
+    "MoRanpcy",
+    "Hao_cen",
+    "Grayer0113"
+  ],
+  "contact": {
+    "homepage": "https://github.com/halfkite/quickshulkermore",
+    "sources": "https://github.com/halfkite/quickshulkermore",
+    "issues": "https://github.com/halfkite/quickshulkermore/issues"
+  },
+  "custom": {
+    "modmenu": {
+      "links": {
+        "modmenu.homepage": "https://github.com/halfkite/quickshulkermore",
+        "modmenu.sources": "https://github.com/halfkite/quickshulkermore"
+      }
+    }
+  },
+  "license": "MIT",
+  "icon": "assets/quickshulker/icon.png",
+  "environment": "*",
+  "mixins": [
+    {
+      "config": "quickshulker.mixins.json",
+      "environment": "*"
+    },
+    {
+      "config": "quickshulker-compat.mixins.json",
+      "environment": "*"
+    },
+    {
+      "config": "shulkerutils.mixins.json",
+      "environment": "client"
+    },
+    {
+      "config": "kyrptconfig.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "entrypoints": {
+    "main": [
+      "net.kyrptonaught.quickshulker.QuickShulkerMod"
+    ],
+    "quickshulker": [
+      "net.kyrptonaught.quickshulker.QuickShulkerMod"
+    ],
+    "client": [
+      "net.kyrptonaught.quickshulker.client.QuickShulkerModClient"
+    ],
+    "modmenu": [
+      "net.kyrptonaught.quickshulker.compat.modmenu.ModMenuIntegration"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "fabric-api": "*",
+    "java": ">=25",
+    "minecraft": "26.4.1"
+  },
+  "accessWidener": "quickshulker.accesswidener"
+}

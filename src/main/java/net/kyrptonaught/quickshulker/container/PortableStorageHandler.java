@@ -32,6 +32,11 @@ public final class PortableStorageHandler extends ScreenHandler {
                     return index < layout.storageSlots() && Arrays.stream(disabled).noneMatch(x -> x == index);
                 }
                 @Override public boolean canInsert(ItemStack stack) {
+                    if (host.getItem() instanceof net.minecraft.item.BundleItem) {
+                        return active() && !stack.isEmpty() && !(stack.getItem() instanceof net.minecraft.item.BundleItem)
+                            && !(stack.getItem() instanceof net.minecraft.item.BlockItem block
+                                && block.getBlock() instanceof net.minecraft.block.ShulkerBoxBlock);
+                    }
                     // Protect this exact host; other containers of the same item type are valid storage.
                     return active() && stack != host
                         && (!net.kyrptonaught.shulkerutils.ShulkerUtils.isShulkerItem(host)

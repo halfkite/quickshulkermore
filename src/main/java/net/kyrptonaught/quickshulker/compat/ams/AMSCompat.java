@@ -21,6 +21,17 @@ public final class AMSCompat {
         warnUnavailable("Unsupported AMS settings API; preserving existing inventory capacity", null);
         return SettingsApi.UNSUPPORTED;
     }
+    public static String largeBundleRule() {
+        try { return switch (settingsApi()) {
+            case MODERN -> ModernSettings.largeBundle();
+            case LEGACY -> DirectSettings.largeBundle();
+            default -> "false";
+        }; }
+        catch (NoClassDefFoundError | NoSuchFieldError error) {
+            warnUnavailable("AMS public largeBundle API differs from the supported signature", error);
+            return "false";
+        }
+    }
     public static boolean isLargeShulkerBoxEnabled() {
         try { return switch (settingsApi()) {
             case MODERN -> ModernSettings.largeShulkerBox();
@@ -57,10 +68,12 @@ public final class AMSCompat {
     }
     // Resolved only after loader metadata confirms that the optional AMS class is present.
     private static final class DirectSettings {
+        static String largeBundle() { return carpetamsaddition.CarpetAMSAdditionSettings.largeBundle; }
         static boolean largeShulkerBox() { return carpetamsaddition.CarpetAMSAdditionSettings.largeShulkerBox; }
         static boolean largeEnderChest() { return carpetamsaddition.CarpetAMSAdditionSettings.largeEnderChest; }
     }
     private static final class ModernSettings {
+        static String largeBundle() { return club.mcams.carpet.AmsServerSettings.largeBundle; }
         static boolean largeShulkerBox() { return club.mcams.carpet.AmsServerSettings.largeShulkerBox; }
         static boolean largeEnderChest() { return club.mcams.carpet.AmsServerSettings.largeEnderChest; }
     }

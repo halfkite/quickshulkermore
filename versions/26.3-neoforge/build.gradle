@@ -172,3 +172,5 @@ idea {
         downloadJavadoc = true
     }
 }
+
+tasks.named("jar") { archiveFileName = "quickshulkermore-${mod_version}-mc26.3-neoforge.jar" }

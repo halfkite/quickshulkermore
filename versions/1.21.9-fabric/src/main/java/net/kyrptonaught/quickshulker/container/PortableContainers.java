@@ -17,6 +17,11 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.block.*;
 public final class PortableContainers {
     public record Layout(int storageSlots,int menuSlots,ScreenHandlerType<?> type){}
+    public static Layout largeBundleLayout(String rule) {
+        if ("9x3".equals(rule)) return new Layout(27, 27, ScreenHandlerType.GENERIC_9X3);
+        if ("9x6".equals(rule)) return new Layout(54, 54, ScreenHandlerType.GENERIC_9X6);
+        return null;
+    }
     private static DetailedContainerPolicyPacket remote;
     private static boolean detailed;
     public static ContainerKind kind(ItemStack stack){

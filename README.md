@@ -4,7 +4,13 @@
 
 QuickShulkerMore 是 [QuickShulker](https://github.com/MoRanpcy/quickshulker) 的非官方扩展版，增加 Carpet AMS Addition 大容器兼容、快捷工作站和快捷容器。项目遵循上游 MIT 许可证。
 
-当前模组版本为 **1.0.2**，主要开发版本是 Minecraft `26.3` / Fabric，支持版本为 Minecraft `1.21-26.3` Fabric 加载器
+**1.1.0** 支持 Fabric 1.21 至 1.21.11、26.1 至 26.4.1，以及 NeoForge 26.3、26.4 和 26.4.1。26.4 与 26.4.1 共用同一加载器的安装包。请按加载器选择文件，只装一个。
+
+### AMS 大收纳袋
+
+Fabric 服务端安装 Carpet 与 Carpet AMS Addition 后，使用 `/carpet largeBundle 9x3` 或 `/carpet largeBundle 9x6`，再重新快捷打开收纳袋，即可使用 27 格或 54 格。收纳袋和潜影盒不能放进大收纳袋。
+
+切换到 27 格后，后排物品会保留，切回 54 格可取出。设为 `false` 后显示普通收纳袋内容。两种模式分别存储物品，不会自动互相迁移。真实 AMS 联测覆盖 Fabric，NeoForge 包可独立运行。
 
 ## 原有功能 
 - 按 K 或右键打开手持或背包中的物品界面。内置支持工作台、切石机、潜影盒、末影箱、铁砧和收纳袋;

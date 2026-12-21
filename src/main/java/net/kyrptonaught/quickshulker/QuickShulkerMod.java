@@ -92,6 +92,15 @@ public class QuickShulkerMod implements ModInitializer, RegisterQuickShulker {
         if(getConfig().quickBundle)
             new QuickOpenableRegistry.Builder().setItem(net.minecraft.item.BundleItem.class)
                 .setOpenAction((player,stack)->{
+                    var layout = net.kyrptonaught.quickshulker.container.PortableContainers.largeBundleLayout(
+                        net.kyrptonaught.quickshulker.compat.ams.AMSCompat.largeBundleRule());
+                    if (layout != null) {
+                        if (player instanceof net.minecraft.server.network.ServerPlayerEntity)
+                            player.openHandledScreen(new SimpleNamedScreenHandlerFactory((id, inv, opener) ->
+                                new net.kyrptonaught.quickshulker.container.PortableStorageHandler(id, inv, stack, layout),
+                                stack.getName()));
+                        return;
+                    }
                     if(!(player instanceof net.minecraft.server.network.ServerPlayerEntity server) || !net.kyrptonaught.quickshulker.network.PortableMenuEnvelope.canSend(server))return;
                     if(stack.getOrDefault(DataComponentTypes.BUNDLE_CONTENTS,net.minecraft.component.type.BundleContentsComponent.DEFAULT).size()>64)return;
                     if(stack.getOrDefault(DataComponentTypes.BUNDLE_CONTENTS,net.minecraft.component.type.BundleContentsComponent.DEFAULT).stream().anyMatch(s->s.getItem() instanceof net.minecraft.item.BundleItem)){

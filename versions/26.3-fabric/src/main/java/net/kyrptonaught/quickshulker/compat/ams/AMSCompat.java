@@ -19,6 +19,14 @@ public final class AMSCompat {
         warnUnavailable("Unsupported AMS settings API; preserving existing inventory capacity", null);
         return false;
     }
+    public static String largeBundleRule() {
+        if (!supported()) return "false";
+        try { return DirectSettings.largeBundle(); }
+        catch (NoClassDefFoundError | NoSuchFieldError error) {
+            warnUnavailable("AMS largeBundle setting unavailable", error);
+            return "false";
+        }
+    }
     public static boolean isLargeShulkerBoxEnabled() {
         if (!supported()) return false;
         try { return DirectSettings.largeShulkerBox(); }
@@ -49,6 +57,7 @@ public final class AMSCompat {
     }
     // Resolved only after loader metadata confirms that the optional AMS class is present.
     private static final class DirectSettings {
+        static String largeBundle() { return carpetamsaddition.CarpetAMSAdditionSettings.largeBundle; }
         static boolean largeShulkerBox() { return carpetamsaddition.CarpetAMSAdditionSettings.largeShulkerBox; }
         static boolean largeEnderChest() { return carpetamsaddition.CarpetAMSAdditionSettings.largeEnderChest; }
     }

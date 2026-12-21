@@ -13,7 +13,22 @@ public final class AMSCompat {
     private static final String MOD_ID = "carpet-ams-addition";
     private static final RuleAccess RULE = findRule();
     private static final RuleAccess ENDER_RULE = findFieldRule("largeEnderChest");
+    private static final RuleAccess BUNDLE_RULE = findFieldRule("largeBundle");
     private static boolean warned;
+
+    public static String largeBundleRule() {
+        if (!(BUNDLE_RULE instanceof FieldRuleAccess rule) || rule.field().getType() != String.class)
+            return "false";
+        try {
+            return (String) rule.field().get(null);
+        } catch (IllegalAccessException | LinkageError error) {
+            if (!warned) {
+                warned = true;
+                QuickShulker.LOGGER.warn("Unable to read AMS largeBundle", error);
+            }
+            return "false";
+        }
+    }
 
     private AMSCompat() {
     }

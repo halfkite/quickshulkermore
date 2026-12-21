@@ -1,0 +1,64 @@
+package net.kyrptonaught.quickshulker.client;
+
+import net.kyrptonaught.quickshulker.api.Util;
+import net.kyrptonaught.quickshulker.mixin.CreativeSlotMixin;
+import net.kyrptonaught.quickshulker.network.OpenShulkerPacket;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
+
+public class ClientUtil {
+
+    public static boolean CheckAndSend(ItemStack stack, int slot) {
+        return CheckAndSend(stack, slot, false);
+    }
+
+    public static boolean CheckAndSend(ItemStack stack, int slot, boolean external) {
+        if (Util.isOpenableItem(stack)) {
+            if (net.kyrptonaught.quickshulker.container.PortableContainers.supports(stack)
+                && !net.kyrptonaught.quickshulker.container.PortableContainers.allowed(Minecraft.getInstance().player, stack)) return false;
+            if (net.kyrptonaught.quickshulker.container.PortableContainers.custom(net.kyrptonaught.quickshulker.container.PortableContainers.kind(stack))
+                && !net.kyrptonaught.quickshulker.container.PortableContainers.hasDetailedPolicy()) return false;
+            if (external || net.kyrptonaught.quickshulker.container.PortableContainers.supports(stack)) {
+                if (!net.kyrptonaught.quickshulker.network.OpenContainerShulkerPacket.canSend()) return false;
+                net.kyrptonaught.quickshulker.network.OpenContainerShulkerPacket.sendOpenPacket(Minecraft.getInstance().player.containerMenu.containerId, slot);
+                return true;
+            }
+            SendOpenPacket(slot);
+            return true;
+        }
+        return false;
+    }
+
+    private static void SendOpenPacket(int slot) {
+        OpenShulkerPacket.sendOpenPacket(slot);
+    }
+
+    public static boolean isCreativeScreen(Player player) {
+        return player.containerMenu instanceof CreativeModeInventoryScreen.ItemPickerMenu;
+
+    }
+
+    public static int getSlotId(AbstractContainerMenu handler, Slot slot) {
+        if (handler instanceof CreativeModeInventoryScreen.ItemPickerMenu) {
+            if (((CreativeModeInventoryScreen) Minecraft.getInstance().gui.screen()).isInventoryOpen() && slot instanceof CreativeModeInventoryScreen.SlotWrapper) {
+                return ((CreativeSlotMixin) slot).getSlot().index;
+            } else {
+                return slot.index - 9;
+            }
+        }
+        return slot.index;
+    }
+
+    public static int getPlayerInvSlot(AbstractContainerMenu handler, Slot slot) {
+        if (handler instanceof CreativeModeInventoryScreen.ItemPickerMenu) {
+            if (((CreativeModeInventoryScreen) Minecraft.getInstance().gui.screen()).isInventoryOpen() && slot instanceof CreativeModeInventoryScreen.SlotWrapper) {
+                return ((CreativeSlotMixin) slot).getSlot().getContainerSlot();
+            }
+        }
+        return slot.getContainerSlot();
+    }
+}

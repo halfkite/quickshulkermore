@@ -2,7 +2,11 @@
   "primaryMinecraftVersion": "26.3",
   "defaultLoader": "fabric",
   "entrypoint": "build.ps1",
+  "neoforgeCompatibilityGroups": [
+    {"buildTarget": "26.4-neoforge", "minecraftVersions": ["26.4", "26.4.1"]}
+  ],
   "fabricCompatibilityGroups": [
+    {"buildTarget": "26.4.1-fabric", "minecraftVersions": ["26.4", "26.4.1"]},
     {"buildTarget": "1.21.1-fabric", "minecraftVersions": ["1.21", "1.21.1"]},
     {"buildTarget": "1.21.3-fabric", "minecraftVersions": ["1.21.2", "1.21.3"]},
     {"buildTarget": "1.21.8-fabric", "minecraftVersions": ["1.21.6", "1.21.7", "1.21.8"]},
@@ -25,7 +29,11 @@
     "1.21.3-fabric": {"project": "versions/1.21.3-fabric", "java": 21},
     "1.21.2-fabric": {"project": "versions/1.21.2-fabric", "java": 21},
     "1.21-fabric": {"project": "versions/1.21-fabric", "java": 21},
+    "26.4.1-fabric": {"project": "versions/26.4.1-fabric", "java": 25},
+    "26.4-fabric": {"project": "versions/26.4-fabric", "java": 25},
     "26.3-fabric": {"project": "versions/26.3-fabric", "java": 25},
+    "26.4.1-neoforge": {"project": "versions/26.4.1-neoforge", "java": 25},
+    "26.4-neoforge": {"project": "versions/26.4-neoforge", "java": 25},
     "26.3-neoforge": {"project": "versions/26.3-neoforge", "java": 25},
     "1.21.1-fabric": {"project": ".", "java": 21, "maintenanceOnly": true}
   }

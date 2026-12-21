@@ -8,6 +8,9 @@ import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.BundleItem;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.ShulkerBoxBlock;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
 import java.util.Arrays;
@@ -32,6 +35,10 @@ public final class PortableStorageHandler extends AbstractContainerMenu {
                     return index < layout.storageSlots() && Arrays.stream(disabled).noneMatch(x -> x == index);
                 }
                 @Override public boolean mayPlace(ItemStack stack) {
+                    if (host.getItem() instanceof BundleItem) {
+                        return active() && !stack.isEmpty() && !(stack.getItem() instanceof BundleItem)
+                            && !(Block.byItem(stack.getItem()) instanceof ShulkerBoxBlock);
+                    }
                     // Protect this exact host; other containers of the same item type are valid storage.
                     return active() && stack != host
                         && (!net.kyrptonaught.shulkerutils.ShulkerUtils.isShulkerItem(host)

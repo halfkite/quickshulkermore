@@ -147,6 +147,14 @@ public class QuickShulkerMod implements ModInitializer, RegisterQuickShulker {
                     .setItem(BundleItem.class)
                     .setOpenAction((playerEntity, stack) -> {
                         if (!(playerEntity instanceof net.minecraft.server.level.ServerPlayer server)) return;
+                        var layout = net.kyrptonaught.quickshulker.container.PortableContainers.largeBundleLayout(
+                            net.kyrptonaught.quickshulker.compat.ams.AMSCompat.largeBundleRule());
+                        if (layout != null) {
+                            server.openMenu(new SimpleMenuProvider((id, inventory, player) ->
+                                new net.kyrptonaught.quickshulker.container.PortableStorageHandler(id, inventory, stack, layout),
+                                stack.getHoverName()));
+                            return;
+                        }
                         if (!net.kyrptonaught.quickshulker.network.PortableMenuEnvelope.canSend(server)) {
                             playerEntity.sendOverlayMessage(Component.translatable("quickshulker.container.update_client"));
                             return;
